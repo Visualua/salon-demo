@@ -1,0 +1,38 @@
+{
+  "name": "Вишня",
+  "address": "ul. Przykładowa 5",
+  "open": "10:00", "close": "20:00", "step": 30, "days": 14, "currency": "zł",
+  "closed_weekdays": [6],
+  "holidays": ["12-25", "12-26", "01-01", "01-06", "05-01", "05-03", "11-01", "11-11"],
+  "services": [
+    {"id": "gel",   "min": 90,  "price": 130, "ru": "Маникюр с гель-лаком", "uk": "Манікюр з гель-лаком", "pl": "Manicure hybrydowy"},
+    {"id": "ext",   "min": 150, "price": 200, "ru": "Наращивание",          "uk": "Нарощування",          "pl": "Przedłużanie"},
+    {"id": "fill",  "min": 120, "price": 160, "ru": "Коррекция",            "uk": "Корекція",             "pl": "Uzupełnianie"},
+    {"id": "classic","min": 60, "price": 80,  "ru": "Маникюр без покрытия", "uk": "Манікюр без покриття", "pl": "Manicure klasyczny"},
+    {"id": "pedi",  "min": 90,  "price": 150, "ru": "Педикюр",              "uk": "Педикюр",              "pl": "Pedicure"}
+  ],
+  "shades": [
+    {"id": "cherry", "hex": "#A20F3C", "ru": "Вишня",     "uk": "Вишня",      "pl": "Wiśnia"},
+    {"id": "coral",  "hex": "#F0563F", "ru": "Коралл",    "uk": "Корал",      "pl": "Koral"},
+    {"id": "fuchsia","hex": "#D81B7A", "ru": "Фуксия",    "uk": "Фуксія",     "pl": "Fuksja"},
+    {"id": "rose",   "hex": "#D98C9F", "ru": "Пудра",     "uk": "Пудра",      "pl": "Puder"},
+    {"id": "milk",   "hex": "#EFE3DD", "ru": "Молоко",    "uk": "Молоко",     "pl": "Mleko"},
+    {"id": "cocoa",  "hex": "#7A4A3A", "ru": "Какао",     "uk": "Какао",      "pl": "Kakao"},
+    {"id": "plum",   "hex": "#4B1D4F", "ru": "Слива",     "uk": "Слива",      "pl": "Śliwka"},
+    {"id": "lilac",  "hex": "#A08AD0", "ru": "Сирень",    "uk": "Бузок",      "pl": "Bez"},
+    {"id": "sky",    "hex": "#3E7FC4", "ru": "Небо",      "uk": "Небо",       "pl": "Niebo"},
+    {"id": "forest", "hex": "#1F5B47", "ru": "Хвоя",      "uk": "Хвоя",       "pl": "Las"},
+    {"id": "night",  "hex": "#1B1A22", "ru": "Ночь",      "uk": "Ніч",        "pl": "Noc"}
+  ],
+  "forms": [
+    {"id": "almond", "ru": "Миндаль", "uk": "Мигдаль", "pl": "Migdał"},
+    {"id": "oval",   "ru": "Овал",    "uk": "Овал",    "pl": "Owal"},
+    {"id": "square", "ru": "Квадрат", "uk": "Квадрат", "pl": "Kwadrat"}
+  ],
+  "finishes": [
+    {"id": "gloss",  "ru": "Глянец",      "uk": "Глянець",     "pl": "Połysk"},
+    {"id": "french", "ru": "Френч",       "uk": "Френч",       "pl": "French"},
+    {"id": "cat",    "ru": "Кошачий глаз","uk": "Котяче око",  "pl": "Kocie oko"},
+    {"id": "ombre",  "ru": "Омбре",       "uk": "Омбре",       "pl": "Ombre"}
+  ]
+}
