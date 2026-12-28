@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Настройки</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#A20F3C;--on:#fff;--bg:#ECEAF1;--card:#fff;--ink:#211A2A;--dim:#6C6478;--line:#D9D5E2;--skin:#F0CDBD}
+.dark{--c:#E0688C;--on:#211A2A;--bg:#17131D;--card:#221C2B;--ink:#F3EFF7;--dim:#A69DB4;--line:#3A3246;--skin:#E3B9A6;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.4 Onest,system-ui,sans-serif;padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+h1,.num{font-family:Unbounded,Onest,sans-serif}
+main{max-width:520px;margin:auto;padding:12px 16px 0}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;padding:8px 4px 0;overflow-wrap:anywhere}
+.tabs{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:14px 0;background:var(--bg)}
+.tabs button{flex:1;min-height:46px;border-radius:23px;background:var(--card)}
+.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+.list{background:var(--card);border-radius:20px;overflow:hidden}
+.row{border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.head{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;width:100%;padding:13px 16px;text-align:left}
+.head small{color:var(--dim);font-size:13px;font-weight:400}.head .num{grid-row:1/3;grid-column:2;font-size:15px;white-space:nowrap}
+.off .head{opacity:.45}
+.edit{padding:2px 16px 18px;display:grid;gap:14px}
+label,.lab{display:grid;gap:6px;font-size:13px;color:var(--dim)}
+input[type=text],input[type=number],input[type=date]{width:100%;min-width:0;height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:16px;-webkit-appearance:none;appearance:none}
+input.bad{border-color:#D8362A}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:grid;grid-template-columns:42px 1fr 42px;height:48px;border-radius:14px;background:var(--bg);align-items:center;text-align:center;overflow:hidden}
+.step button{height:48px;font-size:22px}.step button:active{background:var(--line)}
+.step input[type=number]{border:0;background:none;padding:0;text-align:center;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none}.step .num{font-size:14px;white-space:nowrap;color:var(--ink)}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.soft{flex:1;min-height:46px;padding:8px 14px;border-radius:14px;background:var(--bg);display:grid;place-items:center;text-align:center;cursor:pointer;color:var(--ink);font-size:15px}
+.soft.del{color:#C9302C}.dark .soft.del{color:#FF8A80}
+.add{width:100%;min-height:56px;margin-top:12px;border-radius:20px;border:2px dashed var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{display:grid;justify-items:center;align-content:start;gap:7px;padding:13px 4px 11px;border-radius:18px;background:var(--card);font-size:12.5px;line-height:1.2;overflow-wrap:anywhere;min-width:0}
+.tile svg{width:38px;display:block}.tile.off{opacity:.42}.tile[aria-pressed=true]{outline:3px solid var(--ink)}
+.tile .plus{width:38px;height:68px;display:grid;place-items:center;border-radius:19px;border:2px dashed var(--line);font-size:24px;color:var(--dim)}
+.sheet{position:fixed;inset:0;z-index:5;display:grid;align-items:end;background:rgb(20 14 28/.55)}
+.sheet>div{width:100%;max-width:520px;margin:auto auto 0;max-height:94vh;overflow:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--card);display:grid;gap:14px}
+.four{display:flex;justify-content:center;gap:12px}.four svg{width:58px;filter:drop-shadow(0 6px 7px rgb(33 26 42/.2))}
+.pic{position:relative;touch-action:none;border-radius:16px;overflow:hidden;line-height:0}.pic canvas{width:100%}
+.dot{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1.5px rgb(0 0 0/.5),0 4px 12px rgb(0 0 0/.4);pointer-events:none}
+.hint{font-size:13px;color:var(--dim);font-weight:400}
+.main{min-height:54px;border-radius:27px;background:var(--ink);color:var(--bg);font-weight:600}
+.card{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:12px;margin-bottom:12px}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd button{height:46px;border-radius:14px;background:var(--bg);color:var(--dim);font-size:15px}.wd [aria-pressed=true]{background:var(--c);color:var(--on)}
+.bar{position:fixed;inset:auto 0 0;z-index:3;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 26%)}
+.bar button{display:block;width:100%;max-width:488px;min-height:60px;margin:auto;border-radius:30px;background:var(--c);color:var(--on);font-weight:600}
+.bar button:disabled{background:var(--line);color:var(--dim);cursor:default}
+.bar p{max-width:488px;margin:0 auto 8px;text-align:center;font-size:14px}
+.langs{display:flex;justify-content:center;gap:2px;font-size:13px}
+.langs button{min-width:44px;min-height:36px;border-radius:18px;color:var(--dim)}.langs [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600}
+.file{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+</head>
+<body>
+<main>
+  <div class="langs" id="langs"></div>
+  <h1 id="title"></h1>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section id="p-s"><div class="list" id="svcs"></div><button class="add" id="add-s"></button></section>
+  <section id="p-c" hidden><div class="grid" id="cols"></div></section>
+  <section id="p-h" hidden></section>
+</main>
+<div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" id="box"></div></div>
+<div class="bar"><p id="msg" role="status"></p><button id="save"></button></div>
+<script src="common.js?v=3"></script>
+<script>
+const T={
+ ru:{title:"Настройки",s:"Услуги",c:"Цвета",h:"График",name:"Название",price:"Цена, zł",min:"мин",time:"Длительность",hide:"Скрыть",show:"Показать",del:"Удалить",hid:"скрыта",add:"Добавить услугу",newS:"Новая услуга",newC:"Новый цвет",addC:"Добавить",photo:"📷 С фото лака",pal:"🎨 Из палитры",tap:"Проведите пальцем по фото и остановитесь на лаке.",done:"Готово",cancel:"Отмена",from:"Начало",to:"Конец",off:"Выходные дни",offH:"Отмеченные дни закрыты для записи.",vac:"Отпуск",vf:"С",vt:"По",vx:"Убрать отпуск",save:"Сохранить",none:"Изменений нет",last:"Хотя бы одна позиция должна остаться.",max:"Больше добавить нельзя.",bad:"Проверьте название, цену и даты.",big:"Слишком много длинных названий, сократите некоторые.",pic:"Не получилось открыть это фото.",only:"Откройте страницу кнопкой «Настройки» в боте.",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]},
+ uk:{title:"Налаштування",s:"Послуги",c:"Кольори",h:"Графік",name:"Назва",price:"Ціна, zł",min:"хв",time:"Тривалість",hide:"Приховати",show:"Показати",del:"Видалити",hid:"прихована",add:"Додати послугу",newS:"Нова послуга",newC:"Новий колір",addC:"Додати",photo:"📷 З фото лаку",pal:"🎨 З палітри",tap:"Проведіть пальцем по фото й зупиніться на лаку.",done:"Готово",cancel:"Скасувати",from:"Початок",to:"Кінець",off:"Вихідні дні",offH:"Позначені дні закриті для запису.",vac:"Відпустка",vf:"З",vt:"По",vx:"Прибрати відпустку",save:"Зберегти",none:"Змін немає",last:"Хоча б одна позиція має залишитися.",max:"Більше додати не можна.",bad:"Перевірте назву, ціну й дати.",big:"Забагато довгих назв, скоротіть деякі.",pic:"Не вдалося відкрити це фото.",only:"Відкрийте сторінку кнопкою «Налаштування» в боті.",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"]},
+ pl:{title:"Ustawienia",s:"Usługi",c:"Kolory",h:"Grafik",name:"Nazwa",price:"Cena, zł",min:"min",time:"Czas trwania",hide:"Ukryj",show:"Pokaż",del:"Usuń",hid:"ukryta",add:"Dodaj usługę",newS:"Nowa usługa",newC:"Nowy kolor",addC:"Dodaj",photo:"📷 Ze zdjęcia lakieru",pal:"🎨 Z palety",tap:"Przesuń palcem po zdjęciu i zatrzymaj się na lakierze.",done:"Gotowe",cancel:"Anuluj",from:"Początek",to:"Koniec",off:"Dni wolne",offH:"Zaznaczone dni są zamknięte dla zapisów.",vac:"Urlop",vf:"Od",vt:"Do",vx:"Usuń urlop",save:"Zapisz",none:"Brak zmian",last:"Przynajmniej jedna pozycja musi zostać.",max:"Więcej nie można dodać.",bad:"Sprawdź nazwę, cenę i daty.",big:"Za dużo długich nazw, skróć niektóre.",pic:"Nie udało się otworzyć tego zdjęcia.",only:"Otwórz stronę przyciskiem „Ustawienia” w bocie.",wd:["Pn","Wt","Śr","Cz","Pt","Sb","Nd"]},
+ en:{title:"Settings",s:"Services",c:"Colours",h:"Hours",name:"Name",price:"Price, zł",min:"min",time:"Duration",hide:"Hide",show:"Show",del:"Delete",hid:"hidden",add:"Add a service",newS:"New service",newC:"New colour",addC:"Add",photo:"📷 From a photo",pal:"🎨 From the palette",tap:"Slide your finger over the photo and stop on the polish.",done:"Done",cancel:"Cancel",from:"Opens",to:"Closes",off:"Days off",offH:"Marked days are closed for booking.",vac:"Holiday",vf:"From",vt:"To",vx:"Remove holiday",save:"Save",none:"No changes",last:"At least one has to stay.",max:"You can’t add any more.",bad:"Check the name, price and dates.",big:"Too many long names, please shorten some.",pic:"This photo could not be opened.",only:"Open this page with the “Settings” button in the bot.",wd:["Mo","Tu","We","Th","Fr","Sa","Su"]}};
+let t=T[L];
+const MAX={s:14,c:26},KEYS={s:{price:"p",min:"m",name:"n"},c:{hex:"h",name:"n"}},LIST={s:"services",c:"shades"};
+let B,D={},was="",openId=null,tab="s";
+const clean=x=>x.replace(/\s+/g," ").trim().slice(0,30).trim();
+const all=k=>merge(B,D)[LIST[k]],get=(k,i)=>all(k).find(x=>x.id===i),base=(k,i)=>B[LIST[k]].find(x=>x.id===i);
+/* запись правки; то, что совпало с исходным, из правок убирается */
+function set(k,i,f,v){const o=(D[k]??={})[i]??={},b=base(k,i),key=f==="off"?"x":KEYS[k][f];
+  if(f==="off")v?o.x=1:delete o.x;
+  else if(b&&v===(f==="name"?b[L]:b[f]))delete o[key];else o[key]=v;
+  if(!Object.keys(o).length)delete D[k][i];if(!Object.keys(D[k]).length)delete D[k];dirty()}
+function setTop(k,v,b){JSON.stringify(v)===JSON.stringify(b)?delete D[k]:D[k]=v;dirty()}
+const flat=d=>{const o={};for(const k of"sc")for(const[i,v]of Object.entries(d[k]||{}))o[k+i]=JSON.stringify(Object.entries(v).filter(x=>x[0]!=="x"||x[1]).sort());for(const k of"oewv")if(d[k]!==undefined)o[k]=JSON.stringify(d[k]);
+  for(const k in o)if(o[k]==="[]")delete o[k];return o};
+function dirty(){const a=flat(was),b=flat(D),n=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]).length;
+  $("save").disabled=!n;$("save").textContent=n?`${t.save} · ${n}`:t.none;$("msg").textContent="";
+  try{n?tg?.enableClosingConfirmation?.():tg?.disableClosingConfirmation?.()}catch(e){}}
+const say=x=>{$("msg").textContent=x;try{tg?.HapticFeedback?.notificationOccurred("error")}catch(e){}};
+const nextId=k=>{const have=new Set(all(k).map(x=>x.id));let n=1;while(have.has(k+n))n++;return k+n};
+const canHide=(k,i)=>all(k).some(x=>!x.off&&x.id!==i);
+function drop(k,i){if(!canHide(k,i)&&!get(k,i).off)return say(t.last);delete D[k][i];if(!Object.keys(D[k]).length)delete D[k];dirty();draw()}
+function flip(k,i){const x=get(k,i);if(!x.off&&!canHide(k,i))return say(t.last);set(k,i,"off",!x.off);buzz();draw()}
+
+function services(){
+  $("svcs").innerHTML=all("s").map(x=>`<div class="row ${x.off?"off":""}" data-i="${x.id}"><button class="head" data-a="open" aria-expanded="${x.id===openId}"><span>${esc(x[L])}</span><small>${x.min} ${t.min}${x.off?" · "+t.hid:""}</small><span class="num">${x.price} zł</span></button>${x.id===openId?`<div class="edit">
+   <label>${t.name}<input type="text" maxlength="30" data-f="name" value="${esc(x[L])}"></label>
+   <div class="two"><div class="lab">${t.price}<div class="step"><button data-a="price" data-d="-5" aria-label="−5">−</button><input class="num" type="number" inputmode="numeric" min="1" max="9999" data-f="price" value="${x.price}" aria-label="${t.price}"><button data-a="price" data-d="5" aria-label="+5">+</button></div></div>
+   <div class="lab">${t.time}<div class="step"><button data-a="min" data-d="-30" aria-label="−30">−</button><span class="num">${x.min} ${t.min}</span><button data-a="min" data-d="30" aria-label="+30">+</button></div></div></div>
+   <div class="act"><button class="soft" data-a="flip">${x.off?t.show:t.hide}</button>${x.own?`<button class="soft del" data-a="del">${t.del}</button>`:""}</div></div>`:""}</div>`).join("")}
+function colors(){
+  $("cols").innerHTML=all("c").map((x,n)=>`<button class="tile ${x.off?"off":""}" data-i="${x.id}">${nail(2,x.hex,"almond","gloss","q"+n)}<span>${esc(x[L])}</span></button>`).join("")+`<button class="tile" data-i="+"><span class="plus">+</span><span>${t.addC}</span></button>`}
+function hours(){const m=merge(B,D),o=+m.open.slice(0,2),e=+m.close.slice(0,2),v=D.v||["",""],today=new Date().toLocaleDateString("sv");
+  const st=(k,x,l)=>`<div class="lab">${l}<div class="step"><button data-h="${k}" data-d="-1" aria-label="−1">−</button><span class="num">${x}:00</span><button data-h="${k}" data-d="1" aria-label="+1">+</button></div></div>`;
+  $("p-h").innerHTML=`<div class="card two">${st("o",o,t.from)}${st("e",e,t.to)}</div>
+  <div class="card"><div class="lab">${t.off}</div><div class="wd">${t.wd.map((x,i)=>`<button data-w="${i}" aria-pressed="${m.closed_weekdays.includes(i)}">${x}</button>`).join("")}</div><p class="hint">${t.offH}</p></div>
+  <div class="card"><div class="lab">${t.vac}</div><div class="two"><label>${t.vf}<input type="date" id="vf" min="${today}" value="${esc(v[0])}"></label><label>${t.vt}<input type="date" id="vt" min="${today}" value="${esc(v[1])}"></label></div>${D.v?`<button class="soft" data-h="vx">${t.vx}</button>`:""}</div>`}
+const draw=()=>({s:services,c:colors,h:hours})[tab]();
+function show(k){tab=k;for(const x of"sch")$("p-"+x).hidden=x!==k;[...$("tabs").children].forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));draw()}
+
+/* ---- цвет: название, палитра или точка на фото ---- */
+let C=null;
+function sheet(id){const x=id==="+"?null:get("c",id);C={id,hex:x?x.hex:"#A20F3C",name:x?x[L]:"",x};
+  $("box").innerHTML=`<div class="four" id="four"></div><div class="pic" id="pic" hidden><canvas id="cv"></canvas><span class="dot" id="dot"></span></div><p class="hint" id="tap" hidden>${t.tap}</p>
+   <div class="act"><label class="soft">${t.photo}<input class="file" type="file" accept="image/*" id="file"></label><label class="soft">${t.pal}<input class="file" type="color" id="pal" value="${C.hex}"></label></div>
+   <label>${t.name}<input type="text" maxlength="30" id="cn" value="${esc(C.name)}" placeholder="${t.newC}"></label>
+   ${x?`<div class="act"><button class="soft" id="cflip">${x.off?t.show:t.hide}</button>${x.own?`<button class="soft del" id="cdel">${t.del}</button>`:""}</div>`:""}
+   <div class="act"><button class="soft" id="cno">${t.cancel}</button><button class="main soft" id="cok" style="background:var(--ink);color:var(--bg)">${t.done}</button></div>`;
+  $("sheet").hidden=false;tint(C.hex);
+  $("pal").oninput=e=>tint(e.target.value.toUpperCase());$("file").onchange=e=>photo(e.target.files[0]);
+  $("cno").onclick=shut;$("cok").onclick=keep;if(x){$("cflip").onclick=()=>{shut();flip("c",id)};if(x.own)$("cdel").onclick=()=>{shut();drop("c",id)}}
+  try{tg?.BackButton?.show();tg?.BackButton?.onClick(shut)}catch(e){}}
+function shut(){$("sheet").hidden=true;C=null;try{tg?.BackButton?.offClick(shut);tg?.BackButton?.hide()}catch(e){}}
+function tint(h){C.hex=h;$("pal").value=h;$("four").innerHTML=["gloss","french","cat","ombre"].map((f,i)=>nail(i,h,"almond",f,"z"+i)).join("")}
+function keep(){const n=clean($("cn").value);if(!n){$("cn").classList.add("bad");return $("cn").focus()}
+  const id=C.id==="+"?nextId("c"):C.id;set("c",id,"hex",C.hex);set("c",id,"name",n);shut();buzz();draw()}
+async function photo(f){if(!f)return;let im;const u=URL.createObjectURL(f);
+  try{im=new Image();im.src=u;await im.decode()}catch(e){URL.revokeObjectURL(u);$("tap").hidden=false;return $("tap").textContent=t.pic}
+  const cv=$("cv"),k=Math.min(1,900/Math.max(im.width,im.height));cv.width=Math.max(1,im.width*k|0);cv.height=Math.max(1,im.height*k|0);
+  const cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+  $("pic").hidden=$("tap").hidden=false;$("tap").textContent=t.tap;cv.style.maxHeight="42vh";cv.style.objectFit="cover";
+  const pick=(px,py)=>{const r=cv.getBoundingClientRect(),q=Math.max(r.width/cv.width,r.height/cv.height),ox=(cv.width*q-r.width)/2,oy=(cv.height*q-r.height)/2;
+    px=Math.min(r.width-1,Math.max(0,px));py=Math.min(r.height-1,Math.max(0,py));const x=(px+ox)/q|0,y=(py+oy)/q|0,R=6;
+    const d=cx.getImageData(Math.max(0,x-R),Math.max(0,y-R),2*R+1,2*R+1).data,ch=[[],[],[]];
+    for(let i=0;i<d.length;i+=4)if(d[i+3])for(let j=0;j<3;j++)ch[j].push(d[i+j]);if(!ch[0].length)return;
+    const h="#"+ch.map(a=>a.sort((m,n)=>m-n)[a.length>>1].toString(16).padStart(2,"0")).join("").toUpperCase();
+    $("dot").style.cssText=`left:${px}px;top:${py}px;background:${h}`;tint(h)};
+  const mv=e=>{const r=cv.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)};
+  $("pic").onpointerdown=e=>{$("pic").setPointerCapture(e.pointerId);mv(e)};$("pic").onpointermove=e=>{if(e.buttons)mv(e)};
+  const r=cv.getBoundingClientRect();pick(r.width/2,r.height/2)}
+
+function valid(){
+  for(const k of"sc")for(const x of all(k)){if(!clean(x[L]||""))return t.bad;if(k==="s"&&!(Number.isInteger(x.price)&&x.price>0&&x.price<=9999))return t.bad}
+  if(D.v&&!(D.v[0]&&D.v[1]&&D.v[0]<=D.v[1]&&(new Date(D.v[1])-new Date(D.v[0]))/864e5<=120))return t.bad;return""}
+
+function paint(){t=T[L];document.title=$("title").textContent=t.title;$("add-s").textContent="+ "+t.add;
+  $("tabs").innerHTML=["s","c","h"].map(k=>`<button role="tab" data-k="${k}">${t[k]}</button>`).join("");dirty();show(tab)}
+
+fetch("salon.json").then(r=>r.json()).then(j=>{B=j;D=readDiff();was=structuredCloneSafe(D);
+  if(inTg){tg.ready();tg.expand();try{tg.disableVerticalSwipes?.()}catch(e){}}theme();
+  $("tabs").onclick=e=>{const b=e.target.closest("button");if(b){buzz();show(b.dataset.k)}};
+  $("svcs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=b.closest(".row").dataset.i,a=b.dataset.a,x=get("s",i);
+    if(a==="open"){openId=openId===i?null:i;return services()}if(a==="flip")return flip("s",i);if(a==="del"){openId=null;return drop("s",i)}
+    const[lo,hi]=a==="price"?[1,9999]:[30,300],v=Math.min(hi,Math.max(lo,x[a]+ +b.dataset.d));set("s",i,a,v);buzz();services()};
+  $("svcs").oninput=e=>{const f=e.target.dataset.f,i=e.target.closest(".row").dataset.i,row=e.target.closest(".row");let v=e.target.value;
+    const good=f==="name"?!!clean(v):/^\d{1,4}$/.test(v)&&+v>0;e.target.classList.toggle("bad",!good);if(!good){$("save").disabled=true;return}
+    set("s",i,f,f==="name"?clean(v):+v);const x=get("s",i);row.querySelector(".head span").textContent=x[L];row.querySelector(".head .num").textContent=x.price+" zł"};
+  $("svcs").addEventListener("focusout",e=>{if(e.target.classList.contains("bad")){services();dirty()}});
+  $("add-s").onclick=()=>{if(all("s").length>=MAX.s)return say(t.max);const i=nextId("s");(D.s??={})[i]={n:t.newS,p:100,m:60};openId=i;dirty();services();
+    const q=$("svcs").querySelector(`[data-i=${i}] input`);q.focus();q.select()};
+  $("cols").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i==="+"&&all("c").length>=MAX.c)return say(t.max);sheet(b.dataset.i)};
+  $("sheet").onclick=e=>{if(e.target===$("sheet"))shut()};
+  $("p-h").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=merge(B,D);let o=+m.open.slice(0,2),c=+m.close.slice(0,2);
+    if(b.dataset.w){const w=new Set(m.closed_weekdays),i=+b.dataset.w;w.has(i)?w.delete(i):w.add(i);if(w.size===7)return say(t.last);setTop("w",[...w].sort(),B.closed_weekdays)}
+    else if(b.dataset.h==="vx"){delete D.v;dirty()}
+    else{const d=+b.dataset.d;b.dataset.h==="o"?o+=d:c+=d;if(o<7||c>22||c-o<2)return;setTop("o",o,+B.open.slice(0,2));setTop("e",c,+B.close.slice(0,2))}buzz();hours()};
+  $("p-h").onchange=e=>{const a=$("vf").value,z=$("vt").value;if(e.target.type!=="date")return;a||z?D.v=[a,z]:delete D.v;dirty();if(a&&!z)$("vt").min=a};
+  $("save").onclick=()=>{const bad=valid();if(bad)return say(bad);const data=JSON.stringify({set:D,lang:L});
+    if(new TextEncoder().encode(data).length>4000)return say(t.big);window.__sent=data;
+    if(inTg)tg.sendData(data);else say(t.only)};
+  langs(paint);paint()});
+</script>
+</body>
+</html>
