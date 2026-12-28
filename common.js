@@ -21,7 +21,7 @@ function nail(i,c,shape,look,u="n"+i){
   <linearGradient id="s${u}"><stop stop-opacity=".2"/><stop offset=".25" stop-opacity="0"/><stop offset=".7" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient></defs>
   <g clip-path="url(#${u})">${top}<rect width="100" height="180" fill="url(#s${u})"/><path d="M28 146C24 104 28 62 41 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".62"/><circle cx="29" cy="160" r="3.4" fill="#fff" opacity=".6"/></g></svg>`}
 
-function readDiff(){try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((P.get("c")||"").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));return d&&typeof d==="object"?d:{}}catch(e){return{}}}
+function readDiff(key="c"){try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((P.get(key)||"").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));return d&&typeof d==="object"?d:{}}catch(e){return{}}}
 /* salon.json + правки; скрытые остаются с off=true */
 function merge(base,d){const j=structuredCloneSafe(base);
   const mix=(list,diff,f)=>{const m=new Map(list.map(x=>[x.id,{...x}]));

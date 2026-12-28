@@ -61,6 +61,7 @@ input.bad{border-color:#D8362A}
 .bar p{max-width:488px;margin:0 auto 8px;text-align:center;font-size:14px}
 .langs{display:flex;justify-content:center;gap:2px;font-size:13px}
 .langs button{min-width:44px;min-height:36px;border-radius:18px;color:var(--dim)}.langs [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600}
+.panel .langs,.panel h1{display:none}.panel main{padding-top:0}
 .file{position:absolute;opacity:0;width:1px;height:1px}
 </style>
 </head>
@@ -75,7 +76,7 @@ input.bad{border-color:#D8362A}
 </main>
 <div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" id="box"></div></div>
 <div class="bar"><p id="msg" role="status"></p><button id="save"></button></div>
-<script src="common.js?v=3"></script>
+<script src="common.js?v=4"></script>
 <script>
 const T={
  ru:{title:"Настройки",s:"Услуги",c:"Цвета",h:"График",name:"Название",price:"Цена, zł",min:"мин",time:"Длительность",hide:"Скрыть",show:"Показать",del:"Удалить",hid:"скрыта",add:"Добавить услугу",newS:"Новая услуга",newC:"Новый цвет",addC:"Добавить",photo:"📷 С фото лака",pal:"🎨 Из палитры",tap:"Проведите пальцем по фото и остановитесь на лаке.",done:"Готово",cancel:"Отмена",from:"Начало",to:"Конец",off:"Выходные дни",offH:"Отмеченные дни закрыты для записи.",vac:"Отпуск",vf:"С",vt:"По",vx:"Убрать отпуск",save:"Сохранить",none:"Изменений нет",last:"Хотя бы одна позиция должна остаться.",max:"Больше добавить нельзя.",bad:"Проверьте название, цену и даты.",big:"Слишком много длинных названий, сократите некоторые.",pic:"Не получилось открыть это фото.",only:"Откройте страницу кнопкой «Настройки» в боте.",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]},
@@ -83,6 +84,7 @@ const T={
  pl:{title:"Ustawienia",s:"Usługi",c:"Kolory",h:"Grafik",name:"Nazwa",price:"Cena, zł",min:"min",time:"Czas trwania",hide:"Ukryj",show:"Pokaż",del:"Usuń",hid:"ukryta",add:"Dodaj usługę",newS:"Nowa usługa",newC:"Nowy kolor",addC:"Dodaj",photo:"📷 Ze zdjęcia lakieru",pal:"🎨 Z palety",tap:"Przesuń palcem po zdjęciu i zatrzymaj się na lakierze.",done:"Gotowe",cancel:"Anuluj",from:"Początek",to:"Koniec",off:"Dni wolne",offH:"Zaznaczone dni są zamknięte dla zapisów.",vac:"Urlop",vf:"Od",vt:"Do",vx:"Usuń urlop",save:"Zapisz",none:"Brak zmian",last:"Przynajmniej jedna pozycja musi zostać.",max:"Więcej nie można dodać.",bad:"Sprawdź nazwę, cenę i daty.",big:"Za dużo długich nazw, skróć niektóre.",pic:"Nie udało się otworzyć tego zdjęcia.",only:"Otwórz stronę przyciskiem „Ustawienia” w bocie.",wd:["Pn","Wt","Śr","Cz","Pt","Sb","Nd"]},
  en:{title:"Settings",s:"Services",c:"Colours",h:"Hours",name:"Name",price:"Price, zł",min:"min",time:"Duration",hide:"Hide",show:"Show",del:"Delete",hid:"hidden",add:"Add a service",newS:"New service",newC:"New colour",addC:"Add",photo:"📷 From a photo",pal:"🎨 From the palette",tap:"Slide your finger over the photo and stop on the polish.",done:"Done",cancel:"Cancel",from:"Opens",to:"Closes",off:"Days off",offH:"Marked days are closed for booking.",vac:"Holiday",vf:"From",vt:"To",vx:"Remove holiday",save:"Save",none:"No changes",last:"At least one has to stay.",max:"You can’t add any more.",bad:"Check the name, price and dates.",big:"Too many long names, please shorten some.",pic:"This photo could not be opened.",only:"Open this page with the “Settings” button in the bot.",wd:["Mo","Tu","We","Th","Fr","Sa","Su"]}};
 let t=T[L];
+const inPanel=!!P.get("panel")&&parent!==window;if(inPanel){document.documentElement.classList.add("panel");L=urlLang;t=T[L]}
 const MAX={s:14,c:26},KEYS={s:{price:"p",min:"m",name:"n"},c:{hex:"h",name:"n"}},LIST={s:"services",c:"shades"};
 let B,D={},was="",openId=null,tab="s";
 const clean=x=>x.replace(/\s+/g," ").trim().slice(0,30).trim();
@@ -179,7 +181,7 @@ fetch("salon.json").then(r=>r.json()).then(j=>{B=j;D=readDiff();was=structuredCl
   $("p-h").onchange=e=>{const a=$("vf").value,z=$("vt").value;if(e.target.type!=="date")return;a||z?D.v=[a,z]:delete D.v;dirty();if(a&&!z)$("vt").min=a};
   $("save").onclick=()=>{const bad=valid();if(bad)return say(bad);const data=JSON.stringify({set:D,lang:L});
     if(new TextEncoder().encode(data).length>4000)return say(t.big);window.__sent=data;
-    if(inTg)tg.sendData(data);else say(t.only)};
+    if(inPanel)parent.postMessage({set:D},location.origin);else if(inTg)tg.sendData(data);else say(t.only)};
   langs(paint);paint()});
 </script>
 </body>
