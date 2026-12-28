@@ -115,14 +115,14 @@ function group(id,list,key,attr,body,after){
 }
 const mark=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
 
-/* занятость приходит в адресе: d0 — первый день, b — по 5 hex-знаков на день, бит 0 = открытие */
+/* занятость приходит в адресе: d0 — первый день, b — маски дней в hex поровну на день, бит 0 = открытие */
 const pad=n=>String(n).padStart(2,"0"),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const mins=s=>+s.slice(0,2)*60+ +s.slice(3);
 function nowSalon(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute}}
 const N=()=>nowSalon();
-function days(){const n=N(),d0=/^\d{4}-\d\d-\d\d$/.test(P.get("d0")||"")?P.get("d0"):n.d,b=P.get("b")||"",out=[];
+function days(){const n=N(),d0=/^\d{4}-\d\d-\d\d$/.test(P.get("d0")||"")?P.get("d0"):n.d,b=P.get("b")||"",w=b.length/S.days,out=[];
   for(let i=0;i<S.days;i++){const d=new Date(d0+"T12:00");d.setDate(d.getDate()+i);const k=iso(d);if(k<n.d)continue;
-    let m=parseInt(b.substr(i*5,5),16);if(isNaN(m))m=S.closed_weekdays.includes((d.getDay()+6)%7)?0xfffff:0;out.push({k,d,m})}
+    let m=parseInt(b.substr(i*w,w),16);if(isNaN(m))m=S.closed_weekdays.includes((d.getDay()+6)%7)?0x3fffffff:0;out.push({k,d,m})}
   return out}
 function slots(day){const n=N(),o=mins(S.open),cnt=(mins(S.close)-o)/S.step,need=Math.ceil(svc().min/S.step),out=[];
   for(let i=0;i+need<=cnt;i++){const a=o+i*S.step;if(day.k===n.d&&a<n.m+30)continue;
@@ -141,7 +141,16 @@ function bar(){const g=$("go"),s=svc();g.className=st.t?"":"wait";
     g.innerHTML=`<span>${t.book}<small>${esc(d)}, ${st.t}</small></span><span class="num">${s.price} ${S.currency}</span>`}
   else g.innerHTML=`<span>${t.need}<small>${esc(s[L])}</small></span><span class="num">${s.price} ${S.currency}</span>`}
 
-fetch("salon.json").then(r=>r.json()).then(j=>{S=j;
+/* правки мастера (c в адресе) поверх salon.json; формат описан в store.py, класс Cat */
+function merge(j){let d={};try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((P.get("c")||"").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))}catch(e){}
+  const mix=(base,diff,f)=>{const m=new Map(base.map(x=>[x.id,{...x}]));
+    for(const[i,v]of Object.entries(diff||{})){if(!/^\w+$/.test(i))continue;const x=m.get(i)||{id:i};f(x,v);if(v.n)x.ru=x.uk=x.pl=String(v.n);x.off=!!v.x;m.set(i,x)}
+    return[...m.values()].filter(x=>!x.off)};
+  j.services=mix(j.services,d.s,(x,v)=>{if(+v.p)x.price=+v.p;if(+v.m)x.min=+v.m}).filter(x=>x.min&&x.price);
+  j.shades=mix(j.shades,d.c,(x,v)=>{if(/^#[0-9a-f]{6}$/i.test(v.h))x.hex=v.h}).filter(x=>x.hex);
+  if(+d.o)j.open=pad(+d.o)+":00";if(+d.e)j.close=pad(+d.e)+":00";if(Array.isArray(d.w))j.closed_weekdays=d.w;return j}
+
+fetch("salon.json").then(r=>r.json()).then(j=>{S=merge(j);
   document.documentElement.lang=L;document.title=t.book;
   if(tg?.initData||tg?.platform&&tg.platform!=="unknown"){tg.ready();tg.expand()}
   const theme=()=>document.documentElement.classList.toggle("dark",(P.get("theme")||tg?.colorScheme)==="dark");
@@ -155,7 +164,7 @@ fetch("salon.json").then(r=>r.json()).then(j=>{S=j;
   $("days").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;st.d=b.dataset.v;st.t=null;buzz();when()};
   $("times").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.t=b.dataset.v;buzz();when()};
   $("go").onclick=()=>{if(!st.t)return $("when").scrollIntoView({behavior:"smooth"});
-    const data=JSON.stringify({s:st.s,t:`${st.d}T${st.t}`,c:st.c,f:st.f,l:st.l});
+    const data=JSON.stringify({s:st.s,t:`${st.d}T${st.t}`,c:st.c,f:st.f,l:st.l,p:svc().price});
     if(tg&&tg.platform&&tg.platform!=="unknown")tg.sendData(data);else $("note").textContent=t.only;window.__sent=data};
   when()});
 </script>
